@@ -16,7 +16,7 @@
         
         <h2>Two span continuous beam</h2>
         <p>Balance the internal moments at joint B, carry moments to the far ends, then find the support reactions.</p>
-        <img src="images/two-span-beam.png" alt="Two-span beam with a point load on AB and a distributed load on BC">
+        <img src="images/two-span-beam.png" alt="Two-span beam with a point load on yy and a distributed load on BC">
         <button id="startBtn" class="primary" type="button">Start experiment <span aria-hidden="true">→</span></button>
       </div>
     </section>
@@ -25,12 +25,12 @@
       <div class="step-heading"><span>Step 1</span><h2>Inspect the beam</h2><p>Bring the beam diagram into the workspace to identify spans, loads, and moment directions.</p></div>
       <button id="bringBtn" class="primary bring" type="button">Bring beam</button>
       <img src="images/two-span-beam.png" id="beamFigure" class="beam-figure hidden" alt="Two-span beam, spans AB and BC, with point load and uniformly distributed load">
-      <div id="beamCaption" class="figure-caption hidden">AB: 50 kN point load, 2 m from A and 3 m from B. BC: 24 kN/m UDL over 5 m. A and C are fixed; B is the balancing joint.</div>
+      <div id="beamCaption" class="figure-caption hidden">AB: 50 kN point load, 2 m from A and 3 m from B. BC: 24 kN/m UDL over 5 m. A and C are fixed; B is moment balancing joint.</div>
       <button id="next1" class="next-hand hidden" type="button" aria-label="Continue to data entry">☞</button>
     </section>
 
     <section class="simsubscreen hidden" id="canvas2">
-      <div class="step-heading"><span>Step 2</span><h2>Enter beam data</h2><p>Use the values shown in the beam diagram. Lengths are in metres; loads are in kN and kN/m.</p></div>
+      <div class="step-heading"><span>Step 2</span><h2>Enter beam data</h2><p>Use the values shown in the beam diagram. Lengths are in metres; point loads are in kN and distributed loads are in kN/m.</p></div>
       <div class="work-layout">
         <div class="work-figure"><img src="images/two-span-beam.png" alt="Beam input reference diagram"><p>Check the point-load offsets and the length of span BC before submitting.</p></div>
         <div class="work-panel">
@@ -55,7 +55,7 @@
           <p class="equation">L<sub>AB</sub> = a + b = <span data-result="Lab"></span> m</p>
           <p class="equation">M<sup>F</sup><sub>AB</sub> = Pab² / L<sub>AB</sub>²</p>
           <p class="equation">M<sup>F</sup><sub>BA</sub> = -Pa²b / L<sub>AB</sub>²</p>
-          <p class="equation">M<sup>F</sup><sub>BC</sub> = wL<sub>c</sub>² / 12; &nbsp; M<sup>F</sup><sub>CB</sub> = -wL<sub>c</sub>² / 12</p>
+          <p class="equation">M<sup>F</sup><sub>BC</sub> = wL<sub>BC</sub>² / 12; &nbsp; M<sup>F</sup><sub>CB</sub> = -wL<sub>BC</sub>² / 12</p>
           <p class="note">Anticlockwise end moment is positive.</p>
         </div>
         <div class="work-panel">
@@ -68,6 +68,12 @@
           <button class="action calc-btn" data-check="fem" type="button">Calculate</button>
           <output id="out-fem" class="output" aria-live="polite"></output>
         </div>
+      </div>
+      <div class="fem-figures" aria-label="Fixed-end moment reference diagrams">
+        <figure><img src="images/FEM-2.png" alt="Fixed beam under uniformly distributed load showing fixed-end moments W L squared over 12"><figcaption>Uniformly distributed load on a fixed-ended span</figcaption></figure>
+               <figure><img src="images/FEM-1.png" alt="Fixed beam under uniformly distributed load showing fixed-end moments W L squared over 12"><figcaption>Point-load fixed-end moments (reference)</figcaption></figure>
+
+        <figures alt="Fixed beam with a point load and fixed-end moments"><figcaption></figcaption></figure>
       </div>
       <button id="next3" class="next-hand hidden" type="button" aria-label="Continue to stiffness and distribution factors">☞</button>
     </section>
@@ -133,7 +139,7 @@
           <p id="sumCB" class="equation"></p>
           <p class="note">With anticlockwise positive, the clockwise final moment at CB is negative. The source table lists its magnitude as 56.5 kN·m.</p>
         </div>
-        <img class="small-figure" src="images/end-moments.png" alt="Worked-example beam end moment and reaction diagram">
+        <img class="small-figure" src="images/FEM-2.png" alt="Worked-example beam end moment and reaction diagram">
       </div>
       <button id="next6" class="next-hand" type="button" aria-label="Continue to support reactions">☞</button>
     </section>
@@ -144,8 +150,8 @@
         <div class="equation-panel">
           <p class="equation">R<sub>A</sub> = (P b + M<sub>AB</sub> + M<sub>BA</sub>) / L<sub>AB</sub></p>
           <p class="equation">R<sub>B1</sub> = P - R<sub>A</sub></p>
-          <p class="equation">R<sub>B2</sub> = (wL<sub>c</sub>²/2 + M<sub>BC</sub> + M<sub>CB</sub>) / L<sub>c</sub></p>
-          <p class="equation">R<sub>C</sub> = wL<sub>c</sub> - R<sub>B2</sub>; &nbsp; R<sub>B</sub> = R<sub>B1</sub> + R<sub>B2</sub></p>
+          <p class="equation">R<sub>B2</sub> = (wL<sub>c</sub>²/2 + M<sub>BC</sub> + M<sub>CB</sub>) / L<sub>BC</sub></p>
+          <p class="equation">R<sub>C</sub> = wL<sub>BC/sub> - R<sub>B2</sub>; &nbsp; R<sub>B</sub> = R<sub>B1</sub> + R<sub>B2</sub></p>
         </div>
         <div class="work-panel">
           <div class="field-grid two-col">
@@ -159,15 +165,19 @@
           <output id="out-reactions" class="output" aria-live="polite"></output>
         </div>
       </div>
+      <img id="reactionFigure" class="reaction-figure hidden" src="images/Reactions.png" alt="Support reactions at A, B1, B2, and C for the two-span beam">
       <button id="next7" class="next-hand hidden" type="button" aria-label="View completed shear-force diagram">☞</button>
     </section>
 
     <section class="simsubscreen hidden" id="canvas8">
       <div class="completion">
         <p class="eyebrow">ANALYSIS COMPLETE</p>
-        <h2>Shear-force diagram</h2>
-        <p>Reactions from moment distribution define the shear changes at A, the point load, joint B, and C.</p>
-        <img src="images/shear-force-diagram.png" alt="Shear-force diagram with reaction values for spans AB and BC">
+        <h2>Shear-force and bending-moment diagrams</h2>
+        <p>Shear-force and bending-moment diagrams for the complete two-span beam.</p>
+        <div class="diagram-results">
+          <section class="diagram-section"><h3>Shear-force diagram (kN)</h3><img class="final-sfd" src="images/shear-force-diagram.png" alt="Shear-force diagram for spans AB and BC, including the point-load jump and distributed-load slope"></section>
+          <section class="diagram-section"><h3>Bending-moment diagram (kN·m)</h3><img class="final-bmd" src="images/BMD.png" alt="Bending-moment diagram across the complete two-span structure"></section>
+        </div>
         <div id="reactionSummary" class="result-strip"></div>
         <button id="restartBtn" class="primary" type="button">Restart experiment</button>
       </div>
@@ -177,4 +187,3 @@
   <script src="main.js"></script>
 </body>
 </html>
-

@@ -106,9 +106,9 @@ function fillMomentLedger() {
     femCellBC: values.femBC, femCellCB: values.femCB
   };
   Object.entries(cells).forEach(([id, value]) => document.getElementById(id).textContent = fmt(value));
-  document.getElementById("balanceEquation").innerHTML = `Unbalanced at B = M<sup>F</sup><sub>BA</sub> + M<sup>F</sup><sub>BC</sub> = ${fmt(values.femBA)} + ${fmt(values.femBC)} = <strong>${fmt(values.unbalanced)} kN·m</strong>. Balancing moment = <strong>${fmt(-values.unbalanced)} kN·m</strong>.`;
-  document.getElementById("distributionEquation").innerHTML = `D<sub>BA</sub> = ${fmt(-values.unbalanced)} × ${fmt(values.dfBA)} = ${fmt(values.distBA)}; &nbsp; D<sub>BC</sub> = ${fmt(-values.unbalanced)} × ${fmt(values.dfBC)} = ${fmt(values.distBC)} kN·m.`;
-  document.getElementById("carryEquation").innerHTML = `Carry-over factor = 0.5: &nbsp; C<sub>AB</sub> = 0.5 × ${fmt(values.distBA)} = ${fmt(values.carryAB)}; &nbsp; C<sub>CB</sub> = 0.5 × ${fmt(values.distBC)} = ${fmt(values.carryCB)} kN·m.`;
+  document.getElementById("balanceEquation").innerHTML = `Unbalanced at B = M<sup>F</sup><sub>BA</sub> + M<sup>F</sup><sub>BC</sub> = ${fmt(values.femBA)} + ${fmt(values.femBC)} = <strong>${fmt(values.unbalanced)} kN-m</strong>. Balancing moment = <strong>${fmt(-values.unbalanced)} kN-m</strong>.`;
+  document.getElementById("distributionEquation").innerHTML = `D<sub>BA</sub> = Moment Distribution Factor to AB at joint B is ${fmt(-values.unbalanced)} × ${fmt(values.dfBA)} = ${fmt(values.distBA)}; &nbsp; D<sub>BC</sub> = Moment Distribution Factor to BC at joint B is ${fmt(-values.unbalanced)} × ${fmt(values.dfBC)} = ${fmt(values.distBC)} kN-m.`;
+  document.getElementById("carryEquation").innerHTML = `Carry-over factor = 0.5: &nbsp; C<sub>AB</sub> = Carry over moment at A and C is 0.5 × ${fmt(values.distBA)} = ${fmt(values.carryAB)}; &nbsp; C<sub>CB</sub> = Carry over moment at A and C is 0.5 × ${fmt(values.distBC)} = ${fmt(values.carryCB)} kN-m.`;
 }
 
 function fillFinalMomentLedger() {
@@ -120,10 +120,10 @@ function fillFinalMomentLedger() {
 }
 
 function fillFinalMomentReview() {
-  document.getElementById("sumAB").innerHTML = `M<sub>AB</sub> = M<sup>F</sup><sub>AB</sub> + C<sub>AB</sub> = ${fmt(values.femAB)} + (${fmt(values.carryAB)}) = <strong>${fmt(values.finalAB)} kN·m</strong>`;
-  document.getElementById("sumBA").innerHTML = `M<sub>BA</sub> = M<sup>F</sup><sub>BA</sub> + D<sub>BA</sub> = ${fmt(values.femBA)} + (${fmt(values.distBA)}) = <strong>${fmt(values.finalBA)} kN·m</strong>`;
-  document.getElementById("sumBC").innerHTML = `M<sub>BC</sub> = M<sup>F</sup><sub>BC</sub> + D<sub>BC</sub> = ${fmt(values.femBC)} + (${fmt(values.distBC)}) = <strong>${fmt(values.finalBC)} kN·m</strong>`;
-  document.getElementById("sumCB").innerHTML = `M<sub>CB</sub> = M<sup>F</sup><sub>CB</sub> + C<sub>CB</sub> = ${fmt(values.femCB)} + (${fmt(values.carryCB)}) = <strong>${fmt(values.finalCB)} kN·m</strong>`;
+  document.getElementById("sumAB").innerHTML = `M<sub>AB</sub> = M<sup>F</sup><sub>AB</sub> + C<sub>AB</sub> = ${fmt(values.femAB)} + (${fmt(values.carryAB)}) = <strong>${fmt(values.finalAB)} kN-m</strong>`;
+  document.getElementById("sumBA").innerHTML = `M<sub>BA</sub> = M<sup>F</sup><sub>BA</sub> + D<sub>BA</sub> = ${fmt(values.femBA)} + (${fmt(values.distBA)}) = <strong>${fmt(values.finalBA)} kN-m</strong>`;
+  document.getElementById("sumBC").innerHTML = `M<sub>BC</sub> = M<sup>F</sup><sub>BC</sub> + D<sub>BC</sub> = ${fmt(values.femBC)} + (${fmt(values.distBC)}) = <strong>${fmt(values.finalBC)} kN-m</strong>`;
+  document.getElementById("sumCB").innerHTML = `M<sub>CB</sub> = M<sup>F</sup><sub>CB</sub> + C<sub>CB</sub> = ${fmt(values.femCB)} + (${fmt(values.carryCB)}) = <strong>${fmt(values.finalCB)} kN-m</strong>`;
 }
 
 const field = (id, label) => [id, label];
@@ -159,7 +159,7 @@ document.querySelector('[data-check="fem"]').addEventListener("click", () => che
   id: "fem", fields: [field("femAB", "M<sup>F</sup><sub>AB</sub>"), field("femBA", "M<sup>F</sup><sub>BA</sub>"), field("femBC", "M<sup>F</sup><sub>BC</sub>"), field("femCB", "M<sup>F</sup><sub>CB</sub>")],
   expected: [values.femAB, values.femBA, values.femBC, values.femCB],
   hint: "use the point-load fixed-end moment equations on AB and the wL²/12 equations on BC.",
-  work: () => `M<sup>F</sup><sub>AB</sub> = ${fmt(data.P)}×${fmt(data.a)}×${fmt(data.b)}²/${fmt(values.LAB)}² = ${fmt(values.femAB)}; M<sup>F</sup><sub>BA</sub> = -${fmt(data.P)}×${fmt(data.a)}²×${fmt(data.b)}/${fmt(values.LAB)}² = ${fmt(values.femBA)}; M<sup>F</sup><sub>BC</sub> = ${fmt(data.w)}×${fmt(data.Lc)}²/12 = ${fmt(values.femBC)}; M<sup>F</sup><sub>CB</sub> = -${fmt(data.w)}×${fmt(data.Lc)}²/12 = ${fmt(values.femCB)} kN·m.`,
+  work: () => `M<sup>F</sup><sub>AB</sub> = ${fmt(data.P)}×${fmt(data.a)}×${fmt(data.b)}²/${fmt(values.LAB)}² = ${fmt(values.femAB)}; M<sup>F</sup><sub>BA</sub> = -${fmt(data.P)}×${fmt(data.a)}²×${fmt(data.b)}/${fmt(values.LAB)}² = ${fmt(values.femBA)}; M<sup>F</sup><sub>BC</sub> = ${fmt(data.w)}×${fmt(data.Lc)}²/12 = ${fmt(values.femBC)}; M<sup>F</sup><sub>CB</sub> = -${fmt(data.w)}×${fmt(data.Lc)}²/12 = ${fmt(values.femCB)} kN-m.`,
   success: "Correct. Fixed-end moments established for both spans.", next: "next3"
 }));
 
@@ -177,7 +177,7 @@ document.querySelector('[data-check="distribution"]').addEventListener("click", 
   id: "distribution", fields: [field("distBA", "distributed BA"), field("distBC", "distributed BC"), field("carryAB", "carry-over AB"), field("carryCB", "carry-over CB")],
   expected: [values.distBA, values.distBC, values.carryAB, values.carryCB],
   hint: "negate the unbalanced moment, distribute it with each DF, then carry over half to the far end.",
-  work: () => `Unbalanced B = ${fmt(values.femBA)} + ${fmt(values.femBC)} = ${fmt(values.unbalanced)}. Balancing moment = ${fmt(-values.unbalanced)}. BA distribution = ${fmt(-values.unbalanced)}×${fmt(values.dfBA)} = ${fmt(values.distBA)}; BC distribution = ${fmt(-values.unbalanced)}×${fmt(values.dfBC)} = ${fmt(values.distBC)}. Carry-over = 0.5×distribution: AB = ${fmt(values.carryAB)}, CB = ${fmt(values.carryCB)} kN·m.`,
+  work: () => `Unbalanced B = ${fmt(values.femBA)} + ${fmt(values.femBC)} = ${fmt(values.unbalanced)}. Balancing moment = ${fmt(-values.unbalanced)}. BA distribution = ${fmt(-values.unbalanced)}×${fmt(values.dfBA)} = ${fmt(values.distBA)}; BC distribution = ${fmt(-values.unbalanced)}×${fmt(values.dfBC)} = ${fmt(values.distBC)}. Carry-over = 0.5×distribution: AB = ${fmt(values.carryAB)}, CB = ${fmt(values.carryCB)} kN-m.`,
   success: "Correct. Joint B is balanced and the far-end moments are carried over.", next: "next5", onCorrect: fillFinalMomentLedger
 }));
 
@@ -192,7 +192,8 @@ document.querySelector('[data-check="reactions"]').addEventListener("click", () 
   expected: [values.reactionA, values.reactionB1, values.reactionB2, values.reactionC, values.reactionB],
   hint: "take moments for each span to find the near reaction, then use vertical equilibrium and add the two B reactions.",
   work: () => `R<sub>A</sub> = (${fmt(data.P)}×${fmt(data.b)} + ${fmt(values.finalAB)} + ${fmt(values.finalBA)})/${fmt(values.LAB)} = ${fmt(values.reactionA)}; R<sub>B1</sub> = ${fmt(data.P)} - ${fmt(values.reactionA)} = ${fmt(values.reactionB1)}. R<sub>B2</sub> = (${fmt(data.w)}×${fmt(data.Lc)}²/2 + ${fmt(values.finalBC)} + ${fmt(values.finalCB)})/${fmt(data.Lc)} = ${fmt(values.reactionB2)}; R<sub>C</sub> = ${fmt(data.w)}×${fmt(data.Lc)} - ${fmt(values.reactionB2)} = ${fmt(values.reactionC)}; R<sub>B</sub> = ${fmt(values.reactionB1)} + ${fmt(values.reactionB2)} = ${fmt(values.reactionB)} kN.`,
-  success: "Correct. Reactions satisfy span equilibrium.", next: "next7"
+  success: "Correct. Reactions satisfy span equilibrium.", next: "next7",
+  onCorrect: () => document.getElementById("reactionFigure").classList.remove("hidden")
 }));
 
 document.getElementById("next7").addEventListener("click", () => {
