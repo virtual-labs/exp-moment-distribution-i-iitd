@@ -25,7 +25,7 @@
       "difficulty": "beginner"
     },
     {
-      "question": "For a beam with both ends fixed, what is the stiffness K?",
+      "question": "For a beam with far ends fixed, what is the stiffness K?",
       "answers": {
         "a": "3EI / L",
         "b": "2EI / L",
