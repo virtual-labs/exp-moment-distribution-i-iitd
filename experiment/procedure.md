@@ -1,6 +1,6 @@
 ### Procedure
 
-#### Step 1- Compute Fixed-End Moments
+#### Step 1- Compute Fixed-End Moments:
 Begin by calculating the fixed-end moments for all the members in the structure. These moments are due to external loads acting on the members, assuming that the joints are fully restrained (i.e., no rotation occurs at the joints). These moments are the starting point of the analysis, and they represent the unbalanced moments that will need to be redistributed.
   
 #### Step 2- Compute Stiffness and Distribution Factors
@@ -16,5 +16,5 @@ After distributing the moments at a joint, carry over part of the distributed mo
 #### Step 5- Repeat the Process
 Repeat the process of distributing and carrying over moments until the unbalanced moments at all joints become negligibly small, indicating that equilibrium has been achieved at every joint.
 
-#### Step 6: Final Moments
+#### Step 6- Final Moments
 The final moments at each joint are obtained by summing all the moments applied throughout the iterations, including fixed-end moments, distributed moments, and carry-over moments. These moments are then used to calculate shear forces and bending moments within each member. The moment distribution method is particularly useful in analyzing rigid frames where the connections between members are capable of transmitting moments.
