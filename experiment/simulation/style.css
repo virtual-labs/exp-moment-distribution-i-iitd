@@ -84,7 +84,7 @@ button {
 
 .bring { position: absolute; top: 105px; left: 320px; animation: pulse 1.4s ease-in-out infinite; }
 .beam-figure { position: absolute; top: 160px; left: 90px; width: 590px; height: auto; }
-.figure-caption { position: absolute; top: 465px; left: 76px; width: 600px; margin: 0; padding: 10px 14px; border-left: 4px solid #176b70; background: #e8f0f1; }
+.figure-caption { position: absolute; top: 415px; left: 76px; width: 600px; margin: 0; padding: 10px 14px; border-left: 4px solid #176b70; background: #e8f0f1; }
 
 .work-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 18px; }
 .equation-panel, .work-panel, .work-figure { min-height: 350px; padding: 16px; background: #edf2f4; border-top: 3px solid #176b70; }
